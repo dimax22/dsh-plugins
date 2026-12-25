@@ -128,9 +128,9 @@ git -C C:\dsh-plugins pull --ff-only
 
 需要时重启 DSH 以加载新的 Host 端代码。只改 `client.js` 且 DSH 的 HMR watcher 正在监视本地路径时，可能热更新；但涉及 `index.js` / `package.json` / 清单的改动，应重启或重新加载插件。
 
-### 独立仓库 + 手动更新
+### GitHub 地址安装 + 手动更新
 
-如果设备是按 GitHub 地址安装的，更新时重新执行一次 `dsh plugin --profile desktop add 'github:dimax22/dsh-plugins#path:/plugins/ai-model-radar'`；如果设备是按上面的克隆目录安装的，就先 `git pull` 再重启 DSH。不要用 GitHub 的 “Use this template” 或只复制 zip，否则之后无法 `git pull`。
+按 GitHub 地址安装会锁定到安装当时的 commit（当前本机 lockfile 锁定 `33ff3ed`）。实测在同一 profile 再次执行同一个 `dsh plugin --profile desktop add 'github:dimax22/dsh-plugins#path:/plugins/ai-model-radar'` 时，pnpm 仍复用 lockfile 里的旧 commit，不会自动前进到最新 `main`。要升级这种安装，需要显式移除再安装，或使用上一种克隆目录安装方式。不要用 GitHub 的 “Use this template” 或只复制 zip，否则之后无法 `git pull`。
 
 ### 注意
 
