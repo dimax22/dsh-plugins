@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI Model Radar",
+    "description": "Adds an AI Model Radar entry to the left sidebar. Uses BenchLeader's public leaderboard for Overall, Coding, Agentic, Reasoning, Math, Knowledge, Instruction, Multimodal and Long-context rankings, plus Arena video leaderboards for text-to-video and image-to-video. Filter by open weights or China-based vendors, and explore a cost-performance Pareto frontier built from BenchLeader blended list prices; a fuzzy search highlights multiple matching points at once. No API key is required. Data refreshes automatically once a day and can be refreshed any time from the top-right button. The host sends read-only requests to BenchLeader's public MCP endpoint and Hugging Face."
+  }
+}

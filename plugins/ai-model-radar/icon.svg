@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="radarRing" x1="6" y1="7" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F7DFF"/>
+      <stop offset="1" stop-color="#22B8A0"/>
+    </linearGradient>
+    <linearGradient id="radarSweep" x1="18" y1="18" x2="29" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F7DFF" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#4F7DFF" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 5.5a12.5 12.5 0 1 1-8.84 3.66" stroke="url(#radarRing)" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="8.2" stroke="#4F7DFF" stroke-opacity=".46" stroke-width="1.45"/>
+  <circle cx="18" cy="18" r="3.8" stroke="#4F7DFF" stroke-opacity=".6" stroke-width="1.25"/>
+  <path d="M18 18 28.5 7.5A12.5 12.5 0 0 0 18 5.5Z" fill="url(#radarSweep)"/>
+  <path d="M18 18 28.5 7.5" stroke="url(#radarRing)" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="27" cy="9" r="2.3" fill="#FFB454" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".75"/>
+  <circle cx="23.3" cy="22.6" r="1.65" fill="#22B8A0"/>
+  <circle cx="18" cy="18" r="1.7" fill="#4F7DFF"/>
+</svg>

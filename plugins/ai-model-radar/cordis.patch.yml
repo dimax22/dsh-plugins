@@ -1,0 +1,6 @@
+- insert:
+    - id: ai-model-radar
+      name: '@local/ai-model-radar'
+      config:
+        cacheTtlSeconds: 86400
+        autoRefreshSeconds: 86400
