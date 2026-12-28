@@ -539,7 +539,7 @@ window.__ModuleLoader__.load({
 .radar-warning svg { color: var(--radar-warn); margin-top: 2px; }
 
 /* Filters */
-.radar-filter-card { position: relative; z-index: 5; margin-top: 16px; padding: 14px 20px; border: 1px solid var(--radar-border); border-radius: 22px; background: var(--radar-card); box-shadow: 0 16px 48px color-mix(in srgb, var(--radar-text) 7%, transparent); }
+.radar-filter-card { position: sticky; top: 12px; z-index: 30; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; margin-top: 16px; padding: 14px 20px; border: 1px solid var(--radar-border); border-radius: 22px; background: var(--radar-card); box-shadow: 0 12px 36px color-mix(in srgb, var(--radar-text) 12%, transparent); }
 .radar-filter-row { display: flex; align-items: flex-start; gap: 18px; }
 .radar-filter-label { flex: 0 0 126px; display: flex; flex-direction: column; gap: 4px; padding-top: 5px; }
 .radar-filter-title { font-size: 12.5px; font-weight: 760; letter-spacing: .005em; line-height: 1.3; }
