@@ -137,7 +137,7 @@ await check('live: fetchQuotes for stock/ETF/BJ/index', async () => {
   assert.ok(moutai && moutai.price > 500, '茅台价格异常: ' + JSON.stringify(moutai))
   assert.ok(etf && etf.price > 0.1 && etf.price < 10, 'ETF价格异常: ' + JSON.stringify(etf))
   assert.ok(etf.typeLabel === 'ETF')
-  assert.ok(etf.quoteTime && etf.quoteTime.startsWith('2026-12-28'))
+  assert.ok(etf.quoteTime && /^\d{4}-\d{2}-\d{2}/.test(etf.quoteTime))
   assert.ok(etf.turnoverRate !== null && etf.amplitude !== null)
   console.log('  sample ETF:', JSON.stringify({ price: etf.price, preClose: etf.preClose, change: etf.change, pct: etf.pctChange, high: etf.high, low: etf.low, open: etf.open, turnover: etf.turnoverRate, vol: etf.volumeHand, amount: etf.amountYuan, capYi: etf.totalCapYi, amp: etf.amplitude, t: etf.quoteTime }))
 })

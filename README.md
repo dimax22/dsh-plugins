@@ -10,6 +10,16 @@
 
 ## 安装
 
+### 本地一键卸载并重装全部自研插件（双击 .bat）
+
+仓库根目录提供了 `reinstall-plugins.bat`，**直接双击即可运行**：自动扫描当前目录 `plugins/` 下所有含 `package.json` 的子文件夹（以后新增插件目录会自动识别，无需改脚本），先把每个插件用 `pnpm pack` 打包成 `.tgz` 放到 `.packs/` 下（全部打包成功才会卸载旧版本，避免删了装不上），然后按 `package.json` 的真实包名卸载旧版本，再以 `file:` 本地压缩包方式重装（真实复制文件到 `node_modules`，不是 `link:` 软链接）。只会动 `plugins/` 里的插件，不会碰第三方插件（如 `dsh-sync-station`）。
+
+- 默认安装到 `desktop` profile；装到其它 profile 时在终端运行 `reinstall-plugins.bat web`。
+- 打包/安装日志在 `.packs/reinstall.log`；跑完后窗口会停在结果页，按任意键关闭。
+- 因为是实体复制安装，之后改了源码需要重新双击一次该 `.bat` 同步；跑完彻底退出并重新打开 DeepSeek Harness 生效。
+
+### 从 GitHub 在线安装
+
 在安装有 DSH CLI 的终端里（PowerShell 中安装地址要加引号，因为其中包含 `#`）：
 
 ```powershell

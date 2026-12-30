@@ -423,12 +423,20 @@ export async function fetchKline(secid, period = 'day', fqt = 1) {
   const symbol = secidToSymbol(secid)
   const qqPeriod = period === 'day' ? 'day' : period === 'week' ? 'week' : 'month'
   const fqParam = fqtVal === 1 ? 'qfq' : fqtVal === 2 ? 'hfq' : ''
-  const qqUrl = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${symbol},${qqPeriod},,,320,${fqParam}`
-  const text = await fetchWithRetry(qqUrl, QQ_HEADERS, { timeoutMs: 5000, retries: 1 })
-  const json = JSON.parse(text)
-  const bars = parseTencentKlineJson(json, symbol, qqPeriod, fqtVal)
-  if (!bars.length) throw new Error(`K 线数据为空（${secid} ${period}）`)
-  return { secid, period, fqt: fqtVal, bars, source: 'tencent' }
+  const param = `${symbol},${qqPeriod},,,320,${fqParam}`
+  const tencentUrls = [
+    `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${param}`,
+    `https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=${param}`,
+  ]
+  for (const u of tencentUrls) {
+    try {
+      const text = await fetchWithRetry(u, QQ_HEADERS, { timeoutMs: 5000, retries: 1 })
+      const json = JSON.parse(text)
+      const bars = parseTencentKlineJson(json, symbol, qqPeriod, fqtVal)
+      if (bars.length) return { secid, period, fqt: fqtVal, bars, source: 'tencent' }
+    } catch { /* 尝试下一个腾讯镜像 */ }
+  }
+  throw new Error(`K 线数据获取失败（${secid} ${period}，东财与腾讯均暂不可用）`)
 }
 
 export async function fetchTrends(secid) {

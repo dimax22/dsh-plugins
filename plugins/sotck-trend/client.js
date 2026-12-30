@@ -1685,13 +1685,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'st-legend-item' }, '低 ', h('b', { style: { color: DOWN_COLOR } }, b.low.toFixed(digits))),
           h('span', { className: 'st-legend-item' }, '收 ', h('b', { style: { color: colorForDiff(chg) } }, b.close.toFixed(digits))),
           h('span', { className: 'st-legend-item', style: { color: colorForDiff(chg) } }, (chg >= 0 ? '+' : '') + chgPct.toFixed(2) + '%'),
-          maActive.includes('MA5') && indicators.ma5[gi] !== null ? h('span', { className: 'st-legend-item', style: { color: MA_DEFS[0].color } }, 'MA5:' + indicators.ma5[gi].toFixed(digits)) : null,
-          maActive.includes('MA10') && indicators.ma10[gi] !== null ? h('span', { className: 'st-legend-item', style: { color: MA_DEFS[1].color } }, 'MA10:' + indicators.ma10[gi].toFixed(digits)) : null,
-          maActive.includes('MA20') && indicators.ma20[gi] !== null ? h('span', { className: 'st-legend-item', style: { color: MA_DEFS[2].color } }, 'MA20:' + indicators.ma20[gi].toFixed(digits)) : null,
-          maActive.includes('MA60') && indicators.ma60[gi] !== null ? h('span', { className: 'st-legend-item', style: { color: MA_DEFS[3].color } }, 'MA60:' + indicators.ma60[gi].toFixed(digits)) : null,
-          bollActive && indicators.boll.mid[gi] !== null ? h('span', { className: 'st-legend-item', style: { color: BOLL_DEF.mid } }, 'BOLL:', indicators.boll.mid[gi].toFixed(digits),
-            ' / ', h('span', { style: { color: BOLL_DEF.upper } }, indicators.boll.upper[gi].toFixed(digits)),
-            ' / ', h('span', { style: { color: BOLL_DEF.lower } }, indicators.boll.lower[gi].toFixed(digits))) : null
+          h('span', { className: 'st-legend-item st-legend-vol' }, '量 ' + fmtVolumeHand(b.volume))
         )
       }
 
